@@ -17,6 +17,9 @@ data class Session(
 
 class SessionStore(context: Context) {
 
+    // Chats are stored as JSON files in filesDir/sessions/. This path must stay in sync
+    // with the <exclude domain="file" path="sessions/"/> entries in
+    // res/xml/backup_rules.xml and res/xml/data_extraction_rules.xml.
     private val sessionsDir = File(context.filesDir, "sessions").also { it.mkdirs() }
 
     suspend fun saveSession(session: Session) = withContext(Dispatchers.IO) {
