@@ -30,6 +30,9 @@ if(DEFINED ANDROID_ABI)
     endif()
 endif()
 
+# Red line: inference stays fully offline, so llama.cpp is built without curl.
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+
 set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../llama.cpp/)
 add_subdirectory(${LLAMA_SRC} build-llama)
 if(NOT DEFINED LLAMA_INSTALL_VERSION)
