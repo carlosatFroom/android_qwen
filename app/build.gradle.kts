@@ -4,6 +4,21 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// Release signing comes from uncommitted ~/.gradle/gradle.properties or
+// environment variables (see README.md). Without them, assembleRelease
+// produces an unsigned APK.
+fun releaseSigningValue(key: String): String? =
+    (findProperty(key) as String?)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(key)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = releaseSigningValue("QWENCHAT_KEYSTORE_FILE")
+val releaseStorePassword = releaseSigningValue("QWENCHAT_KEYSTORE_PASSWORD")
+val releaseKeyAlias = releaseSigningValue("QWENCHAT_KEY_ALIAS")
+val releaseKeyPassword = releaseSigningValue("QWENCHAT_KEY_PASSWORD")
+val hasReleaseSigning = listOf(
+    releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword
+).all { it != null }
+
 android {
     namespace = "com.example.qwenchat"
     compileSdk = 36
@@ -20,6 +35,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
@@ -31,6 +57,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {
