@@ -138,3 +138,10 @@ listing and no separate beta or test channel. To publish:
 
 To install a release, download the APK from GitHub Releases on the phone, or
 run `adb install -r app-release.apk`.
+
+## License
+
+android_qwen is released under the [MIT License](LICENSE).
+Third-party code (llama.cpp and the Arm-derived JNI library in `lib/`) keeps
+its own licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Licence contact: license@froom.tech
