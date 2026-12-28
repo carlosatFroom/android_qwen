@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "68187b5488dd6c8bce222ee6",
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "likes": 264,
+    "trendingScore": 9,
+    "private": false,
+    "downloads": 1712038,
+    "tags": [
+      "gguf",
+      "text-generation",
+      "arxiv:2309.00071",
+      "arxiv:2505.09388",
+      "base_model:Qwen/Qwen3-4B",
+      "base_model:quantized:Qwen/Qwen3-4B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ],
+    "pipeline_tag": "text-generation",
+    "createdAt": "2025-05-05T08:48:20.000Z",
+    "modelId": "Qwen/Qwen3-4B-GGUF"
+  },
+  {
+    "_id": "66eabc37bcfa5271dcd6824a",
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "likes": 727,
+    "trendingScore": 8,
+    "private": false,
+    "downloads": 585857,
+    "tags": [
+      "transformers",
+      "gguf",
+      "code",
+      "codeqwen",
+      "chat",
+      "qwen",
+      "qwen-coder",
+      "text-generation",
+      "en",
+      "arxiv:2409.12186",
+      "arxiv:2407.10671",
+      "base_model:Qwen/Qwen2.5-Coder-7B-Instruct",
+      "base_model:quantized:Qwen/Qwen2.5-Coder-7B-Instruct",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ],
+    "pipeline_tag": "text-generation",
+    "library_name": "transformers",
+    "createdAt": "2024-09-18T11:40:39.000Z",
+    "modelId": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"
+  },
+  {
+    "_id": "681881ef3319aedbfd81dc51",
+    "id": "Qwen/Qwen3-0.6B-GGUF",
+    "likes": 124,
+    "trendingScore": 3,
+    "private": false,
+    "downloads": 392253,
+    "tags": [
+      "gguf",
+      "text-generation",
+      "base_model:Qwen/Qwen3-0.6B",
+      "base_model:quantized:Qwen/Qwen3-0.6B",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ],
+    "pipeline_tag": "text-generation",
+    "createdAt": "2025-05-05T09:16:31.000Z",
+    "modelId": "Qwen/Qwen3-0.6B-GGUF"
+  }
+]
