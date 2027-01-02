@@ -43,6 +43,7 @@ fun SettingsScreen(
     onReasoningChange: (Boolean) -> Unit,
     onRecursionDepthChange: (Int) -> Unit,
     onPickMmproj: () -> Unit = {},
+    onBrowseModels: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     Scaffold(
@@ -144,6 +145,23 @@ fun SettingsScreen(
                     checked = reasoningEnabled,
                     onCheckedChange = onReasoningChange
                 )
+            }
+
+            // Model download
+            Column {
+                Text(
+                    "Models",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    "Download a Qwen model from Hugging Face that fits this phone",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(onClick = onBrowseModels) {
+                    Text("Browse Models")
+                }
             }
 
             // Vision Projector

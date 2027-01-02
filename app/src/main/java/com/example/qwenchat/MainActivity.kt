@@ -24,6 +24,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.qwenchat.download.ModelDownloader
 import com.example.qwenchat.ui.QwenChatTheme
 import com.example.qwenchat.ui.ChatScreen
+import com.example.qwenchat.ui.ModelPickerScreen
 import com.example.qwenchat.ui.ModelScreen
 import com.example.qwenchat.ui.SessionsScreen
 import com.example.qwenchat.ui.SettingsScreen
@@ -144,7 +145,18 @@ private fun AppNavigation(
                         }
                     }
                 },
+                onBrowseModels = { navController.navigate("model_picker") },
                 onDismissError = { viewModel.dismissError() }
+            )
+        }
+
+        composable("model_picker") {
+            ModelPickerScreen(
+                onModelReady = { file ->
+                    viewModel.loadModelFromPath(file.absolutePath)
+                    navController.popBackStack()
+                },
+                onBack = { navController.popBackStack() }
             )
         }
 
@@ -197,6 +209,7 @@ private fun AppNavigation(
                         uri?.let { viewModel.loadMmprojFromUri(it) }
                     }
                 },
+                onBrowseModels = { navController.navigate("model_picker") },
                 onBack = { navController.popBackStack() }
             )
         }

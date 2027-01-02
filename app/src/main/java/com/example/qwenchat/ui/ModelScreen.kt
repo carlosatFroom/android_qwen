@@ -31,6 +31,7 @@ fun ModelScreen(
     downloadProgress: Float?,
     onPickFile: () -> Unit,
     onDownload: () -> Unit,
+    onBrowseModels: () -> Unit,
     onDismissError: () -> Unit,
 ) {
     Column(
@@ -81,6 +82,15 @@ fun ModelScreen(
                     modifier = Modifier.fillMaxWidth(0.8f)
                 ) {
                     Text("Download Qwen3.5-2B")
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedButton(
+                    onClick = onBrowseModels,
+                    modifier = Modifier.fillMaxWidth(0.8f)
+                ) {
+                    Text("Browse Models That Fit")
                 }
             }
 
