@@ -58,6 +58,11 @@ Models come from Hugging Face. On first launch the app shows the model screen:
   `app/src/main/java/com/example/qwenchat/download/ModelDownloader.kt`). The
   download checks free space first, accepts only `https://` URLs, resumes
   partial downloads and verifies the SHA-256 hash when one is known.
+- **Browse Models That Fit** (also under Settings > Models) shows the phone's
+  RAM, free storage and CPU cores, and lists Qwen GGUF files from the repos in
+  `HuggingFaceClient.DEFAULT_REPOS` that fit this phone. Turn on *Show models
+  that don't fit* to see the rest greyed out with the reason. **Download**
+  fetches the file and loads it for chat.
 - **Pick GGUF File** loads a `.gguf` file already on the phone, for example one
   you downloaded from huggingface.co yourself.
 
